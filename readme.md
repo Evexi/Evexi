@@ -426,8 +426,10 @@ if (!res.success && res.error === PlaybackError.NO_PROVIDER) {
 
 ```ts
 const info = await Evexi.info()
-// { deviceId: string, version: string, provider: 'webos' | 'tizen' | 'brightsign' | ... | false, groupLeader?: boolean }
+// { deviceId: string, version: string, provider: 'webos' | 'tizen' | 'brightsign' | ... | false, timezone: string, groupLeader?: boolean }
 ```
+
+`timezone` is currently always an empty string (`''`): the player does not fill it in yet, so do not rely on it. Use the browser's `Intl.DateTimeFormat().resolvedOptions().timeZone` if you need the device timezone.
 
 ---
 
